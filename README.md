@@ -4,20 +4,22 @@
 
 Rust ile kolay, net ve akıcı grafik kütüphanesi. Altta [wgpu](https://wgpu.rs) üzerinden DirectX 12, Vulkan ve Metal kullanmayı hedefler.
 
-> **Durum:** Başlangıç iskeleti. Henüz ekrana çizim yapmıyor.
+> **Durum:** İlk pencere ve WGSL üçgen örneği hazır.
 
 ## Hedef
 
-Birkaç satır kodla, ayar yapmadan net görüntü. Planlanan kullanım (henüz çalışmıyor):
+Birkaç satır kodla, ayar yapmadan net görüntü. İlk çalışan masaüstü örneği:
 
 ```rust
-use blaze::Quality;
-
-fn main() {
-    blaze::run(Quality::Standard, |scene| {
-        scene.triangle();
-    });
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    blaze::run_triangle()
 }
+```
+
+Örneği çalıştırmak için:
+
+```bash
+cargo run --example triangle
 ```
 
 ## Sürümler
@@ -45,7 +47,7 @@ cargo test
 ## Yol haritası
 
 - [x] Proje iskeleti ve `Quality` ayarı
-- [ ] Pencere ve ilk üçgen
+- [x] Pencere ve ilk üçgen
 - [ ] Kamera, 3B model, doku
 - [ ] MSAA ve anizotropik filtreleme
 - [ ] PBR ışık, gölge, HDR
