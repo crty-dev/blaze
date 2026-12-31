@@ -1,23 +1,9 @@
 import { useEffect, useRef } from "react"
 import { ArrowRight, Box, Cpu, Layers, Monitor, Triangle, X } from "lucide-react"
 import "./blaze-intro.css"
+import { rememberIntro } from "@/lib/intro-state"
 
-const INTRO_KEY = "blaze:intro-seen:v1"
 export const INTRO_DURATION = 10_400
-
-export function shouldPlayIntro() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false
-  try { return localStorage.getItem(INTRO_KEY) !== "1" }
-  catch {
-    try { return sessionStorage.getItem(INTRO_KEY) !== "1" }
-    catch { return false }
-  }
-}
-
-function rememberIntro() {
-  try { localStorage.setItem(INTRO_KEY, "1") }
-  catch { try { sessionStorage.setItem(INTRO_KEY, "1") } catch { /* Storage unavailable; skip automatic playback. */ } }
-}
 
 export default function BlazeIntro({ onClose }: { onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
@@ -42,11 +28,11 @@ export default function BlazeIntro({ onClose }: { onClose: () => void }) {
   return (
     <dialog className="blaze-intro" ref={dialog} aria-label="Blaze introduction" onCancel={(event) => { event.preventDefault(); onClose() }}>
       <div className="intro-ambient" aria-hidden="true"/>
-      <div className="intro-top"><span className="intro-wordmark"><img src="/flame-transparent-1024.png" alt="" width="26" height="26"/> blaze<span>.</span></span><button className="intro-skip" type="button" onClick={onClose}>Skip intro <X size={16}/></button></div>
+      <div className="intro-top"><span className="intro-wordmark"><img src="/flame-320.webp" alt="" width="26" height="26"/> blaze<span>.</span></span><button className="intro-skip" type="button" onClick={onClose}>Skip intro <X size={16}/></button></div>
       <div className="intro-stage" aria-hidden="true">
         <div className="intro-scene intro-ignite">
           <div className="intro-orbits"><i/><i/><i/></div>
-          <div className="intro-flame-wrap"><img src="/flame-transparent-1024.png" alt=""/></div>
+          <div className="intro-flame-wrap"><img src="/flame-320.webp" alt=""/></div>
           <div className="intro-ignite-copy"><span>FROM AN IDEA TO A PIXEL</span><strong>Ignite your scene.</strong></div>
         </div>
         <div className="intro-scene intro-code">
@@ -71,7 +57,7 @@ export default function BlazeIntro({ onClose }: { onClose: () => void }) {
         <div className="intro-scene intro-pipeline">
           <p className="intro-eyebrow">03 / ABSTRACT</p><h2>One scene. Native backends.</h2>
           <div className="intro-pipe-flow">
-            <div className="intro-pipe-card"><img src="/flame-transparent-1024.png" alt=""/><strong>Blaze</strong></div>
+            <div className="intro-pipe-card"><img src="/flame-320.webp" alt=""/><strong>Blaze</strong></div>
             <ArrowRight className="intro-pipe-arrow"/>
             <div className="intro-pipe-card intro-pipe-wgpu"><Layers size={34}/><strong>wgpu</strong></div>
             <ArrowRight className="intro-pipe-arrow"/>
@@ -80,7 +66,7 @@ export default function BlazeIntro({ onClose }: { onClose: () => void }) {
           <p className="intro-pipe-note"><Box size={15}/> Your scene stays the same.</p>
         </div>
         <div className="intro-scene intro-end">
-          <div className="intro-end-brand"><img src="/flame-transparent-1024.png" alt=""/><span>blaze<span>.</span></span></div>
+          <div className="intro-end-brand"><img src="/flame-320.webp" alt=""/><span>blaze<span>.</span></span></div>
           <h2>Fast. Sharp. <span>Rust.</span></h2>
           <p>Simple graphics library in Rust — Built on wgpu.</p>
         </div>
