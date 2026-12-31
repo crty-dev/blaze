@@ -1,0 +1,9 @@
+# Blaze
+
+> Early-stage Rust graphics library built on wgpu. No published release; API may change.
+
+- [Repository](https://github.com/crty-dev/blaze)
+- [README](https://github.com/crty-dev/blaze/blob/main/README.md)
+- [Architecture](https://github.com/crty-dev/blaze/blob/main/ARCHITECTURE.md)
+- [Roadmap](https://github.com/crty-dev/blaze/blob/main/TODO.md)
+- [Triangle example](https://github.com/crty-dev/blaze/blob/main/examples/triangle.rs)
